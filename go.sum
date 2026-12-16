@@ -18,8 +18,8 @@ github.com/klauspost/compress v1.20.1 h1:T7kKElXUMXrUJ2E9QhQhxFtcK5rPyLdsGZvdbLM
 github.com/klauspost/compress v1.20.1/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
 github.com/kylelemons/godebug v1.1.0 h1:RPNrshWIDI6G2gRW9EHilWtl7Z6Sb1BR0xunSBf0SNc=
 github.com/kylelemons/godebug v1.1.0/go.mod h1:9/0rRGxNHcop5bhtWyNeEfOS8JIWk580+fNqagV/RAw=
-github.com/mailgun/mailgun-go/v5 v5.22.0 h1:jgp3Ow058uFftpR1M+55fg1JltKPV2j4740kQtoo8p0=
-github.com/mailgun/mailgun-go/v5 v5.22.0/go.mod h1:Owb0Xj42LlKShVgyGQ44mxVu5EVtYXldgWsTD/M2dPo=
+github.com/mailgun/mailgun-go/v5 v5.22.2 h1:bBoMj7WqN+NWjEEFqJmHqUm9i1ryUTXkc+TJ87IJ+4g=
+github.com/mailgun/mailgun-go/v5 v5.22.2/go.mod h1:Owb0Xj42LlKShVgyGQ44mxVu5EVtYXldgWsTD/M2dPo=
 github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
 github.com/mattn/go-colorable v0.1.14/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
 github.com/mattn/go-isatty v0.0.20 h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=
