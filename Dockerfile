@@ -18,7 +18,7 @@ RUN apk --update --no-cache add git && \
                         -X github.com/prometheus/common/version.Revision=${GIT_REVISION} \
                         -X github.com/prometheus/common/version.Version=${VERSION}"
 
-FROM alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:latest@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 RUN apk --update --no-cache add ca-certificates
 ENTRYPOINT ["/prometheus-mailgun-exporter"]
 EXPOSE 9616/tcp
