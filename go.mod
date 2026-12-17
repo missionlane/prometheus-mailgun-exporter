@@ -2,7 +2,7 @@ module prometheus-mailgun-exporter
 
 require (
 	github.com/alecthomas/kingpin/v2 v2.4.0
-	github.com/mailgun/mailgun-go/v5 v5.22.2
+	github.com/mailgun/mailgun-go/v5 v5.22.4
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/common v0.74.0
 	github.com/rs/zerolog v1.35.1
