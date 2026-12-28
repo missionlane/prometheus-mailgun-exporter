@@ -2,9 +2,9 @@ module prometheus-mailgun-exporter
 
 require (
 	github.com/alecthomas/kingpin/v2 v2.4.0
-	github.com/mailgun/mailgun-go/v5 v5.22.7
+	github.com/mailgun/mailgun-go/v5 v5.22.8
 	github.com/prometheus/client_golang v1.25.0
-	github.com/prometheus/common v0.74.0
+	github.com/prometheus/common v0.75.0
 	github.com/rs/zerolog v1.35.1
 	github.com/stretchr/testify v1.12.1
 )
@@ -24,7 +24,7 @@ require (
 	github.com/stretchr/objx v0.5.3 // indirect
 	github.com/xhit/go-str2duration/v2 v2.1.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
-	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 )
 
