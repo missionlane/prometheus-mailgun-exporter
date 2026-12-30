@@ -174,6 +174,11 @@ func (e *Exporter) Collect(ch chan<- prometheus.Metric) {
 
 	log.Debug().Int("count", len(domains)).Msg("Fetched domains")
 
+	// up reports whether the whole scrape succeeded, so a domain whose
+	// metrics could not be fetched must turn it to 0 below even though
+	// the remaining domains are still exported.
+	up := float64(1)
+
 	for _, info := range domains {
 		domain := info.Name
 
@@ -186,6 +191,7 @@ func (e *Exporter) Collect(ch chan<- prometheus.Metric) {
 		metrics, err := e.mg.GetMetrics(ctx, domain)
 		if err != nil {
 			log.Error().Err(err).Msgf("Failed to get metrics for domain %s", domain)
+			up = 0
 			continue
 		}
 
@@ -225,7 +231,7 @@ func (e *Exporter) Collect(ch chan<- prometheus.Metric) {
 		ch <- prometheus.MustNewConstMetric(e.unsubscribed, prometheus.GaugeValue, getVal(metrics.UnsubscribedCount), domain)
 	}
 
-	ch <- prometheus.MustNewConstMetric(e.up, prometheus.GaugeValue, 1)
+	ch <- prometheus.MustNewConstMetric(e.up, prometheus.GaugeValue, up)
 }
 
 func main() {
