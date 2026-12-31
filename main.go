@@ -21,18 +21,20 @@ const (
 
 // Exporter collects metrics from Mailgun's via their API.
 type Exporter struct {
-	mg              MailgunClient
-	up              *prometheus.Desc
-	accepted        *prometheus.Desc
-	clicked         *prometheus.Desc
-	complained      *prometheus.Desc
-	delivered       *prometheus.Desc
-	failedPermanent *prometheus.Desc
-	failedTemporary *prometheus.Desc
-	opened          *prometheus.Desc
-	stored          *prometheus.Desc
-	unsubscribed    *prometheus.Desc
-	state           *prometheus.Desc
+	mg                  MailgunClient
+	up                  *prometheus.Desc
+	accepted            *prometheus.Desc
+	clicked             *prometheus.Desc
+	complained          *prometheus.Desc
+	delivered           *prometheus.Desc
+	failedPermanent     *prometheus.Desc
+	failedTemporary     *prometheus.Desc
+	opened              *prometheus.Desc
+	stored              *prometheus.Desc
+	unsubscribed        *prometheus.Desc
+	state               *prometheus.Desc
+	domainScrapeSuccess *prometheus.Desc
+	scrapeErrors        prometheus.Counter
 }
 
 func prometheusDomainStatsDesc(metric string, help string) *prometheus.Desc {
@@ -139,6 +141,21 @@ func NewExporterWithClient(mg MailgunClient) *Exporter {
 			[]string{"name"},
 			nil,
 		),
+		domainScrapeSuccess: prometheus.NewDesc(
+			prometheus.BuildFQName(
+				namespace,
+				"domain",
+				"scrape_success",
+			),
+			"Whether scraping metrics for the domain succeeded (1) or failed (0).",
+			[]string{"name"},
+			nil,
+		),
+		scrapeErrors: prometheus.NewCounter(prometheus.CounterOpts{
+			Namespace: namespace,
+			Name:      "scrape_errors_total",
+			Help:      "Total number of errors encountered while scraping the Mailgun API.",
+		}),
 	}
 }
 
@@ -155,6 +172,8 @@ func (e *Exporter) Describe(ch chan<- *prometheus.Desc) {
 	ch <- e.stored
 	ch <- e.unsubscribed
 	ch <- e.state
+	ch <- e.domainScrapeSuccess
+	ch <- e.scrapeErrors.Desc()
 }
 
 // Collect implements prometheus.Collector. It only initiates a scrape of
@@ -167,7 +186,9 @@ func (e *Exporter) Collect(ch chan<- prometheus.Metric) {
 
 	domains, err := e.mg.GetDomains(ctx)
 	if err != nil {
+		e.scrapeErrors.Inc()
 		ch <- prometheus.MustNewConstMetric(e.up, prometheus.GaugeValue, 0)
+		ch <- e.scrapeErrors
 		log.Error().Err(err).Msgf("Scrape of Mailgun's API failed: %s", err)
 		return
 	}
@@ -185,9 +206,13 @@ func (e *Exporter) Collect(ch chan<- prometheus.Metric) {
 
 		metrics, err := e.mg.GetMetrics(ctx, domain)
 		if err != nil {
+			e.scrapeErrors.Inc()
+			ch <- prometheus.MustNewConstMetric(e.domainScrapeSuccess, prometheus.GaugeValue, 0, domain)
 			log.Error().Err(err).Msgf("Failed to get metrics for domain %s", domain)
 			continue
 		}
+
+		ch <- prometheus.MustNewConstMetric(e.domainScrapeSuccess, prometheus.GaugeValue, 1, domain)
 
 		// Helper function to safely get uint64 pointer value
 		getVal := func(p *uint64) float64 {
@@ -226,6 +251,7 @@ func (e *Exporter) Collect(ch chan<- prometheus.Metric) {
 	}
 
 	ch <- prometheus.MustNewConstMetric(e.up, prometheus.GaugeValue, 1)
+	ch <- e.scrapeErrors
 }
 
 func main() {
