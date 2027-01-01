@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.1.0](https://github.com/missionlane/prometheus-mailgun-exporter/compare/v2.0.13...v2.1.0) (2027-01-01)
+
+
+### Features
+
+* **metrics:** add domain scrape success gauge and scrape error counter ([0cec9d6](https://github.com/missionlane/prometheus-mailgun-exporter/commit/0cec9d6b5034bbe861e9c02731bdd798de80a383))
+
+
+### Bug Fixes
+
+* **deps:** update golang deps ([a46370c](https://github.com/missionlane/prometheus-mailgun-exporter/commit/a46370c20feda3b635ac08dc18eb7492d1ead086))
+* **deps:** update module github.com/mailgun/mailgun-go/v5 to v5.21.0 ([5ccce0c](https://github.com/missionlane/prometheus-mailgun-exporter/commit/5ccce0cce0728d695762de51e6e0731033f4f6f2))
+* **deps:** update module github.com/mailgun/mailgun-go/v5 to v5.22.0 ([5f53bad](https://github.com/missionlane/prometheus-mailgun-exporter/commit/5f53bad5760461605adcde2dc8ea82c5b011645e))
+* **deps:** update module github.com/mailgun/mailgun-go/v5 to v5.22.2 ([0223e44](https://github.com/missionlane/prometheus-mailgun-exporter/commit/0223e44eb3befb714056247fbee448cf065bc6cc))
+* **deps:** update module github.com/mailgun/mailgun-go/v5 to v5.22.4 ([1ec5f3f](https://github.com/missionlane/prometheus-mailgun-exporter/commit/1ec5f3f40e4d111dde22f70cae037bde39d23a05))
+* **deps:** update module github.com/mailgun/mailgun-go/v5 to v5.22.5 ([23df8ad](https://github.com/missionlane/prometheus-mailgun-exporter/commit/23df8adac903965567511d0fcef0e601d0ca2bf4))
+* **deps:** update module github.com/mailgun/mailgun-go/v5 to v5.22.6 ([9bda20e](https://github.com/missionlane/prometheus-mailgun-exporter/commit/9bda20eeaef9de81467a2e6cd2d9d63d21440af3))
+* **deps:** update module github.com/mailgun/mailgun-go/v5 to v5.22.7 ([ca6d49b](https://github.com/missionlane/prometheus-mailgun-exporter/commit/ca6d49b00b14732e9f5c67e732222970b0d9883a))
+* **deps:** update module github.com/mailgun/mailgun-go/v5 to v5.23.0 ([6e3182c](https://github.com/missionlane/prometheus-mailgun-exporter/commit/6e3182c3c8cbd35561aecdde49442b82629eccef))
+* **deps:** update module github.com/mailgun/mailgun-go/v5 to v5.23.1 ([06d063e](https://github.com/missionlane/prometheus-mailgun-exporter/commit/06d063e495ebf368417a9235cb23723b970b9ae5))
+
 ## [2.0.13](https://github.com/missionlane/prometheus-mailgun-exporter/compare/v2.0.12...v2.0.13) (2026-11-17)
 
 
