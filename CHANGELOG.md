@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/missionlane/prometheus-mailgun-exporter/compare/v2.1.0...v2.1.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/mailgun/mailgun-go/v5 to v5.23.2 ([007b571](https://github.com/missionlane/prometheus-mailgun-exporter/commit/007b571a3aead61125c9ea0a996f1a8814589833))
+
 ## [2.1.0](https://github.com/missionlane/prometheus-mailgun-exporter/compare/v2.0.13...v2.1.0) (2027-01-01)
 
 
